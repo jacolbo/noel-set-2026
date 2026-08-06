@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas 2026 — Jepson Myles Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--char:#1E1B17;--gold:#C6A14C;--goldb:#DCC183}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#F6F4F0}
+/* iOS Safari ignores height on iframes and expands them to content height, so the
+   iframe is sized by a scrolling wrapper instead of the viewport. */
+#wrap{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#site{width:100%;height:100%;min-height:100%;border:0;display:block}
+#musicToggle{position:fixed;bottom:22px;right:22px;z-index:60;display:flex;align-items:center;gap:10px;
+background:var(--char);color:var(--goldb);border:1px solid var(--char);cursor:pointer;
+padding:10px 18px;font-family:'Jost',Arial,sans-serif;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+transition:.3s;box-shadow:0 14px 34px -18px rgba(30,27,23,.6)}
+@media(max-width:760px){
+  #musicToggle{bottom:calc(74px + env(safe-area-inset-bottom));right:14px;
+  padding:9px 14px;font-size:.62rem;letter-spacing:.16em;gap:8px}
+}
+#musicToggle:hover{background:var(--gold);border-color:var(--gold);color:var(--char)}
+#musicToggle .bars{display:flex;align-items:flex-end;gap:2px;height:12px}
+#musicToggle .bars i{width:2px;background:currentColor;height:4px}
+#musicToggle.playing .bars i{animation:eq .9s ease-in-out infinite}
+#musicToggle.playing .bars i:nth-child(2){animation-delay:.2s}
+#musicToggle.playing .bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:12px}}
+</style>
+</head>
+<body>
+
+<!-- allow="autoplay" is required or the browser blocks the hero videos inside this frame -->
+<div id="wrap"><iframe id="site" src="home.html" title="Jepson Myles Studio — Christmas 2026"
+     allow="autoplay; fullscreen"></iframe></div>
+
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+<button id="musicToggle" aria-label="Toggle background music">
+  <span class="bars"><i></i><i></i><i></i></span><span class="label">Play Music</span>
+</button>
+
+<script>
+(function(){
+  var audio=document.getElementById('bgMusic'),
+      btn=document.getElementById('musicToggle'),
+      label=btn.querySelector('.label'),
+      frame=document.getElementById('site'),
+      started=false;
+  function setUI(p){btn.classList.toggle('playing',p);label.textContent=p?'Music On':'Play Music';}
+  function play(){audio.volume=0.35;audio.play().then(function(){setUI(true)}).catch(function(){setUI(false)});}
+  btn.addEventListener('click',function(){started=true;
+    if(audio.paused){play()}else{audio.pause();setUI(false)}});
+  function firstTouch(){if(!started){started=true;play()}}
+
+  function hook(){
+    try{
+      var doc=frame.contentDocument;
+      if(!doc)return;
+      if(doc.title)document.title=doc.title;
+      // start music on first interaction inside the page
+      doc.addEventListener('click',firstTouch,{once:true});
+      doc.addEventListener('touchstart',firstTouch,{once:true});
+      // external links (booking, WhatsApp) open in a new tab so music keeps playing
+      var links=doc.querySelectorAll('a[href]');
+      for(var i=0;i<links.length;i++){
+        var h=links[i].getAttribute('href')||'';
+        if(/^https?:|^wa\.me|^tel:|^mailto:/i.test(h)&&!links[i].target){
+          links[i].target='_blank';links[i].rel='noopener';
+        }
+      }
+    }catch(e){}
+  }
+  frame.addEventListener('load',hook);
+  document.addEventListener('click',firstTouch,{once:true});
+  document.addEventListener('touchstart',firstTouch,{once:true});
+})();
+</script>
+</body>
+</html>

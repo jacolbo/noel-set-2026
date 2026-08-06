@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choose Your Set — Christmas 2026 — Jepson Myles Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F4F0;--cream2:#EDEAE3;--char:#1E1B17;--ink:#2D2A25;
+--gold:#C6A14C;--goldb:#DCC183;--sage:#6F7B66;--sageb:#8B977F;--taupe:#B3ADA1;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.65;font-size:16.5px}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--taupe);margin-bottom:12px}
+
+nav{position:sticky;top:0;z-index:50;background:rgba(246,244,240,.93);backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(179,173,161,.5);display:flex;align-items:center;justify-content:center;
+padding:14px clamp(20px,5vw,64px)}
+/* brand mark — boxed serif wordmark, matching the studio logo */
+.wm{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+font-family:var(--serif);font-weight:400;font-size:1.02rem;letter-spacing:.17em;word-spacing:.18em;
+line-height:1;text-transform:uppercase;color:var(--char);border:1px solid currentColor;
+padding:.66em .74em .6em}
+.wm span{color:inherit}
+.wmsub{margin-top:9px;font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--taupe)}
+
+.hero{text-align:center;padding:clamp(56px,9vw,110px) clamp(22px,6vw,80px) clamp(30px,4vw,50px)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;color:var(--char)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{max-width:560px;margin:16px auto 0}
+.hero .sub{margin-top:16px;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--taupe)}
+
+.choose{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,50px) clamp(20px,5vw,60px) clamp(30px,5vw,60px);
+display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,36px)}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(179,173,161,.5);
+text-decoration:none;color:var(--ink);transition:.35s;box-shadow:0 24px 55px -42px rgba(30,27,23,.45)}
+.card:hover{transform:translateY(-4px);box-shadow:0 34px 70px -40px rgba(30,27,23,.55)}
+.card .visual{height:clamp(180px,24vw,260px);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card.noel .visual{background:radial-gradient(120% 130% at 50% 0%,#2E2A22 0%,#1E1B15 55%,#15130F 100%)}
+.card.blanc .visual{background:radial-gradient(120% 130% at 50% 0%,#F4F2ED 0%,#E5E1D8 55%,#D8D3C8 100%)}
+.card .visual .glow{position:absolute;inset:0;pointer-events:none}
+.card.noel .visual .glow{background:radial-gradient(60% 55% at 50% 60%,rgba(198,161,76,.35),transparent 70%)}
+.card.blanc .visual .glow{background:radial-gradient(60% 55% at 50% 60%,rgba(111,123,102,.22),transparent 70%)}
+.card .visual .name{position:relative;text-align:center}
+.card .visual .name .kicker{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;margin-bottom:8px}
+.card.noel .visual .name .kicker{color:var(--goldb)}
+.card.blanc .visual .name .kicker{color:var(--sage)}
+.card .visual .name h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.4vw,3rem);line-height:1}
+.card.noel .visual .name h2{color:#F3EEE2}
+.card.noel .visual .name h2 em{font-style:italic;color:var(--goldb)}
+.card.blanc .visual .name h2{color:#23211D}
+.card.blanc .visual .name h2 em{font-style:italic;color:var(--sage)}
+.card .body{padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;flex:1;text-align:center}
+.card .desc{margin-bottom:18px}
+.card ul{list-style:none;margin:0 auto 24px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
+.card ul li{padding:7px 0;border-bottom:1px solid rgba(179,173,161,.35)}
+.card ul li:last-child{border-bottom:none}
+.btn{display:inline-block;margin-top:auto;align-self:center;padding:13px 34px;letter-spacing:.22em;
+text-transform:uppercase;font-size:.78rem;text-decoration:none;transition:.3s;border:1px solid var(--char)}
+.card.noel .btn{background:var(--char);color:var(--goldb)}
+.card.noel:hover .btn{background:var(--gold);border-color:var(--gold);color:var(--char)}
+.card.blanc .btn{background:var(--char);color:var(--cream)}
+.card.blanc:hover .btn{background:var(--sage);border-color:var(--sage);color:var(--cream)}
+
+.both{background:var(--cream2);text-align:center;padding:clamp(52px,8vw,90px) clamp(22px,6vw,80px)}
+.both .inner{max-width:640px;margin:0 auto}
+.both h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;color:var(--char)}
+.both h3 em{font-style:italic;color:var(--gold)}
+.both p{margin-top:14px}
+.both .steps{margin:26px auto 0;max-width:520px;text-align:left;border:1px solid rgba(179,173,161,.5);background:var(--cream)}
+.both .steps div{display:flex;gap:16px;align-items:baseline;padding:16px 22px;border-bottom:1px solid rgba(179,173,161,.35)}
+.both .steps div:last-child{border-bottom:none}
+.both .steps .n{font-family:var(--serif);font-size:1.3rem;font-weight:500;color:var(--gold);min-width:22px}
+.both .fine{margin-top:18px;font-size:.72rem;color:var(--taupe);font-style:italic}
+
+footer{text-align:center;padding:34px 20px;border-top:1px solid rgba(179,173,161,.4)}
+footer .wm{font-size:1.05rem}
+footer p{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-top:6px}
+
+/* narrow phones: the wide letter-spacing is what breaks lines here, not the type size */
+@media(max-width:400px){
+  .eyebrow{letter-spacing:.2em}
+  .hero{padding:46px 18px 26px}
+  .hero .sub{letter-spacing:.16em}
+  .both{padding:48px 18px}
+  .both .steps div{padding:14px 16px;gap:12px}
+  footer p{letter-spacing:.14em}
+  .wm{font-size:.86rem;letter-spacing:.14em}
+}
+
+/* phones keep both sets side by side, so neither one reads as the recommended choice */
+@media(max-width:560px){
+  .choose{grid-template-columns:1fr 1fr;gap:10px;padding:14px 12px 32px}
+  .card .visual{height:128px}
+  .card .visual .name .kicker{font-size:.46rem;letter-spacing:.1em;margin-bottom:5px}
+  .card .visual .name h2{font-size:1.15rem}
+  .card .body{padding:14px 10px 16px}
+  .card .desc{font-size:.72rem;line-height:1.5;margin-bottom:12px}
+  .card ul{width:100%;font-size:.6rem;letter-spacing:.02em;margin-bottom:14px}
+  .card ul li{padding:6px 0}
+  .card .btn{align-self:stretch;padding:12px 6px;font-size:.62rem;letter-spacing:.06em}
+  .card .btn .setword{display:none}
+}
+
+/* jm-perf: phones get an opaque nav — backdrop blur repaints the viewport on every scroll frame */
+@media(max-width:900px){nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wm">Jepson Myles</div></nav>
+
+<header class="hero">
+  <div class="eyebrow">Christmas 2026</div>
+  <h1>Be in the <em>season</em></h1>
+  <p>From October, this is where Christmas memories will be created. Will your family be a part of this experience?</p>
+  <div class="sub">October – December</div>
+</header>
+
+<main class="choose">
+  <a class="card noel" href="noel-set-2026.html">
+    <div class="visual"><div class="glow"></div>
+      <div class="name">
+        <div class="kicker">Gold · Grand · Glowing</div>
+        <h2>The <em>Noël</em> Set</h2>
+      </div>
+    </div>
+    <div class="body">
+      <p class="desc">The grand staircase, the golden arch, the piano and the mirror-ball base — rich greens, warm golds and marble. Classic Christmas glamour.</p>
+      <ul>
+        <li>Four scenes · One session</li>
+        <li>Warm gold &amp; emerald palette</li>
+        <li>The formal-portrait favourite</li>
+      </ul>
+      <span class="btn">Explore <span class="setword">the Noël Set</span></span>
+    </div>
+  </a>
+
+  <a class="card blanc" href="blanc-set-2026.html">
+    <div class="visual"><div class="glow"></div>
+      <div class="name">
+        <div class="kicker">Ivory · Soft · Serene</div>
+        <h2>The <em>Blanc</em> Set</h2>
+      </div>
+    </div>
+    <div class="body">
+      <p class="desc">The garland hearth, the velvet-bow tree, the bouclé sofa and the ribbon gifts — frosted pine, soft whites and quiet luxury. Calm, tonal, timeless.</p>
+      <ul>
+        <li>Four scenes · One session</li>
+        <li>Soft ivory &amp; sage palette</li>
+        <li>The relaxed-and-candid favourite</li>
+      </ul>
+      <span class="btn">Explore <span class="setword">the Blanc Set</span></span>
+    </div>
+  </a>
+</main>
+
+<section class="both">
+  <div class="inner">
+    <div class="eyebrow">Want Both Sets?</div>
+    <h3>You don't have to choose <em>just one</em></h3>
+    <p>Love both worlds? Simply choose one set as your <strong>main set</strong> and the other as your <strong>second set</strong> — you'll be given the option to add your second set during the booking process.</p>
+    <div class="steps">
+      <div><span class="n">1</span><span>Pick the set that feels most like your family — that's your main set.</span></div>
+      <div><span class="n">2</span><span>Book your session on that set's page as normal.</span></div>
+      <div><span class="n">3</span><span>During booking, select the option to add the other set as your second set.</span></div>
+    </div>
+    <p class="fine">Both sets stand for one season only — October to December.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wm">Jepson Myles</div>
+  <div class="wmsub">Studio</div>
+  <p>34 Andries Street · Wynberg · Sandton · Johannesburg</p>
+</footer>
+
+<script src="faq.js" defer></script>
+</body>
+</html>
